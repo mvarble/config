@@ -29,7 +29,7 @@ return {
             require("mason-lspconfig").setup({
                 ensure_installed = {
                     "clangd",
-                    "cmake",
+                    "neocmake",
                     "cssls",
                     "cssmodules_ls",
                     "dockerls",
