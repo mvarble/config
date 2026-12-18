@@ -1,0 +1,11 @@
+#!/bin/sh
+# Alacritty with a dark palette (Catppuccin Mocha), for remote sessions:
+#   alacritty-remote -e ssh <hostname>
+# Detaches from the calling shell, so it returns at once and closing that
+# shell leaves the window open (no `& disown` needed).
+config="$HOME/.config/alacritty-remote.toml"
+if command -v setsid >/dev/null 2>&1; then
+    setsid -f alacritty --config-file "$config" "$@" </dev/null >/dev/null 2>&1
+else
+    nohup alacritty --config-file "$config" "$@" </dev/null >/dev/null 2>&1 &
+fi

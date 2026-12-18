@@ -1,6 +1,6 @@
 # Alacritty with a dark palette (Catppuccin Mocha), for telling remote
 # sessions apart at a glance. Everything else comes from the normal config.
-# Launch with the `alacritty-remote` fish function.
+# Launch with `alacritty-remote` (~/.local/bin).
 [general]
 import = ["~/.config/alacritty.toml"]
 
