@@ -20,12 +20,22 @@ fundle plugin edc/bass
 fundle init
 
 # colors: most tools use the terminal's 16 ANSI colors (defined in Alacritty).
-# fish uses its built-in Catppuccin theme (truecolor, ships with fish 4.x): with
-# no --color-theme it follows the terminal background, so Latte in a light
-# window and Mocha in `alacritty-remote`.
-fish_config theme choose catppuccin-mocha
+# fish uses its built-in Catppuccin theme (truecolor, ships with fish 4.x):
+# Latte on a light terminal, Mocha on a dark one, going by the background the
+# terminal reports. If it reports none, use fish's ANSI-only default theme,
+# which suits any terminal.
+if status is-interactive
+    function __fish_follow_terminal_theme --on-variable fish_terminal_color_theme
+        switch "$fish_terminal_color_theme"
+            case light dark
+                fish_config theme choose catppuccin-mocha --color-theme=$fish_terminal_color_theme
+            case '*'
+                fish_config theme choose default
+        end
+    end
+    __fish_follow_terminal_theme
+end
 set -gx LS_COLORS ''
-set -gx COLORFGBG '0;15' # light-background hint for CLIs
 set -gx BAT_THEME ansi
 set -gx FZF_DEFAULT_OPTS '--color=16'
 

@@ -1,1 +1,1 @@
-c.TerminalInteractiveShell.colors = "lightbg"
+c.TerminalInteractiveShell.colors = "neutral"
