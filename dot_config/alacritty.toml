@@ -5,6 +5,29 @@ draw_bold_text_with_bright_colors = false
 background = "#eff1f5"
 foreground = "#4c4f69"
 
+# The 16 ANSI colors: the one palette every terminal app shares (Catppuccin
+# Latte). Apps that ask for "red" or "blue" get these. Keep other tools on
+# ANSI colors (no per-app themes) so this file is the single source of truth.
+[colors.normal]
+black = "#5c5f77"
+red = "#d20f39"
+green = "#40a02b"
+yellow = "#df8e1d"
+blue = "#1e66f5"
+magenta = "#ea76cb"
+cyan = "#179299"
+white = "#acb0be"
+
+[colors.bright]
+black = "#6c6f85"
+red = "#de293e"
+green = "#49af3d"
+yellow = "#eea02d"
+blue = "#456eff"
+magenta = "#fe85d8"
+cyan = "#2d9fa8"
+white = "#bcc0cc"
+
 [cursor.style]
 blinking = "Off"
 shape = "Block"

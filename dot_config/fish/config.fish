@@ -17,19 +17,15 @@ alias vi=nvim
 # plugins
 fundle plugin danhper/fish-ssh-agent
 fundle plugin edc/bass
-fundle plugin catppuccin/fish
 fundle init
 
-# theme
-fish_config theme choose catppuccin-mocha --color-theme light
-set -g fish_color_valid_path $fish_color_valid_path --underline
+# colors: everything uses the terminal's 16 ANSI colors (defined in
+# Alacritty), so no per-app themes. fish's "default" theme is ANSI-only.
+fish_config theme choose default
 set -gx LS_COLORS ''
-
-# light-background hints for CLIs
-set -gx COLORFGBG '0;15'
-set -gx BAT_THEME 'Solarized (light)'
-set -gx FZF_DEFAULT_OPTS '--color=light'
-set -gx PYTHONSTARTUP $HOME/.config/python-startup.py
+set -gx COLORFGBG '0;15' # light-background hint for CLIs
+set -gx BAT_THEME ansi
+set -gx FZF_DEFAULT_OPTS '--color=16'
 
 # pnpm
 set -gx PNPM_HOME "/home/mvarble/.local/share/pnpm"
