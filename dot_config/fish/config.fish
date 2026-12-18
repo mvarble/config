@@ -19,9 +19,11 @@ fundle plugin danhper/fish-ssh-agent
 fundle plugin edc/bass
 fundle init
 
-# colors: everything uses the terminal's 16 ANSI colors (defined in
-# Alacritty), so no per-app themes. fish's "default" theme is ANSI-only.
-fish_config theme choose default
+# colors: most tools use the terminal's 16 ANSI colors (defined in Alacritty).
+# fish uses its built-in Catppuccin theme (truecolor, ships with fish 4.x): with
+# no --color-theme it follows the terminal background, so Latte in a light
+# window and Mocha in `alacritty-remote`.
+fish_config theme choose catppuccin-mocha
 set -gx LS_COLORS ''
 set -gx COLORFGBG '0;15' # light-background hint for CLIs
 set -gx BAT_THEME ansi
